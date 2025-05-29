@@ -6,13 +6,12 @@
 - GitHub will open up the codespace in VSCode once the build finishes
 
 ### Development Workflow
-- start rails server by running `overmind start -f Procfile.dev`
-- load the public URL for port 3000, and your chatwoot instance will be available to test the changes
+- start rails server by running `make force_run`
+- load the public URL for port 3000, and your chatwoot instance will be available to test the changes. Go into ports section and click on the URL the first loading for external urls will requires to do a confirmation. do it 3000 (rails) , 3036 (vite) and 8025 (mailhog)
+- claude code is available in the environment, you can go into your settings codespace secrets and configure `ANTHROPIC_AUTH_TOKEN` environment variable to avoid having to login to each environment.
 
 ### Notes
 - You can access the emails using the public URL for Mailhog (port 8025)
 - if the public URL fails to load. In codespace port mapping, remove the existing mapping for the port. Add the port again. Make it public and retry again
 - When using a ruby debugger, use `overmind connect backend`, or `overmind connect worker`
-- if you see webpack manifest error, wait a minute for the asset complication to finish
-- if you face issues with `overmind start` with webpacker, run `export NODE_OPTIONS=--openssl-legacy-provider` in console
 
